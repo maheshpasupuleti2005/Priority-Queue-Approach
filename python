@@ -1,0 +1,63 @@
+import heapq
+
+N = 11
+INF = float('inf')
+
+d = [INF] * N
+adj = [[] for _ in range(N)]
+vis = [False] * N
+
+def dijkstra(source, n):
+    global d, vis
+
+    for i in range(1, n+1):
+        d[i] = INF
+        vis[i] = False
+
+    d[source] = 0
+    pq = [(0, source)]
+
+    while pq:
+        distance, v = heapq.heappop(pq)
+
+        # If node is already visited, continue
+        if vis[v]:
+            continue
+
+        vis[v] = True
+        print(f"Processing vertex: {v}")
+
+        for u, weight in adj[v]:
+            # Update the distance of the vertex
+            d[u] = min(d[u], d[v] + weight)
+
+            # Store as negative because heapq heappop returns the smallest element
+            heapq.heappush(pq, (d[u], u))
+
+if __name__ == "__main__":
+    # Building adjacency list for Undirected Graph
+    adj[1].append((2, 4))
+    adj[1].append((3, 2))
+    adj[1].append((4, 6))
+
+    adj[2].append((1, 4))
+    adj[2].append((4, 1))
+    adj[2].append((6, 3))
+
+    adj[3].append((1, 2))
+    adj[3].append((5, 10))
+
+    adj[4].append((1, 6))
+    adj[4].append((2, 1))
+
+    adj[5].append((3, 10))
+    adj[5].append((6, 4))
+
+    adj[6].append((2, 3))
+    adj[6].append((5, 4))
+
+    dijkstra(1, 6)  # Start dijkstra with source as 1
+    print()
+
+    for i in range(1, 7):
+        print(f"Distance of Vertex {i}: {d[i]}")
